@@ -42,5 +42,31 @@ namespace CollegeManagementSystem.Controllers
             students.Add(student);
             return CreatedAtAction(nameof(Get), new { id = student.Id }, student);
         }
+
+        [HttpPut("update/{id}")]
+        public IActionResult Put(int id, [FromBody] Models.Student updatedStudent)
+        {
+            var student = students.FirstOrDefault(s => s.Id == id);
+            if (student == null)
+            {
+                return NotFound("Student not found");
+            }
+            student.Name = updatedStudent.Name;
+            student.DateOfBirth = updatedStudent.DateOfBirth;
+            student.Course = updatedStudent.Course;
+            return NoContent();
+        }
+
+        [HttpDelete("delete/{id}")]
+        public IActionResult Delete(int id)
+        {
+            var student = students.FirstOrDefault(s => s.Id == id);
+            if (student == null)
+            {
+                return NotFound("Student not found");
+            }
+            students.Remove(student);
+            return NoContent();
+        }
     }
 }
