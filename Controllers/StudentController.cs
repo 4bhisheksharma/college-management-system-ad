@@ -30,5 +30,17 @@ namespace CollegeManagementSystem.Controllers
 
             return Ok(student);
         }
+
+        [HttpPost("add")]
+        public IActionResult Post([FromBody] Models.Student student)
+        {
+            if (student == null)
+            {
+                return BadRequest("Invalid student data");
+            }
+            student.Id = students.Max(s => s.Id) + 1; // Auto-increment ID
+            students.Add(student);
+            return CreatedAtAction(nameof(Get), new { id = student.Id }, student);
+        }
     }
 }
